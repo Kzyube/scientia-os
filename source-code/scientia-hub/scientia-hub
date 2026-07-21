@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+import gi
+gi.require_version('Gtk', '4.0')
+gi.require_version('Adw', '1')
+from gi.repository import Gtk, Adw, Gio, Pango
+import subprocess
+
+# --- Interactive Documentation Window ---
+class DocsWindow(Adw.Window):
+    def __init__(self, parent):
+        super().__init__()
+        self.set_title("Scientia Documentation")
+        self.set_default_size(750, 550)
+        self.set_transient_for(parent)
+
+        toolbar_view = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        toolbar_view.add_top_bar(header)
+
+        view_stack = Adw.ViewStack()
+        
+        # Doc Content
+        box1 = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box1.set_margin_top(24); box1.set_margin_start(24); box1.set_margin_end(24)
+        lbl1 = Gtk.Label(label="Essential Workflow")
+        lbl1.add_css_class("title-2")
+        txt1 = Gtk.Label(label="• sudo apt update — Keep your environment secure\n• htop — Monitor system resources\n• git init — Start tracking your projects")
+        txt1.set_xalign(0)
+        box1.append(lbl1)
+        box1.append(txt1)
+
+        view_stack.add_titled_with_icon(box1, "linux", "Quick Start", "utilities-terminal-symbolic")
+
+        switcher = Adw.ViewSwitcherBar()
+        switcher.set_stack(view_stack)
+        switcher.set_reveal(True)
+        toolbar_view.add_bottom_bar(switcher)
+        toolbar_view.set_content(view_stack)
+        self.set_content(toolbar_view)
+
+
+# --- Main Premium Onboarding Hub ---
+class ScientiaHub(Adw.Application):
+    def __init__(self):
+        super().__init__(application_id='com.scientia.Hub')
+        self.connect('activate', self.on_activate)
+
+    def on_activate(self, app):
+        self.window = Adw.ApplicationWindow(application=app)
+        self.window.set_title("Welcome to Scientia OS")
+        self.window.set_default_size(850, 600)
+        
+        # Main Layout container
+        toolbar_view = Adw.ToolbarView()
+        header = Adw.HeaderBar()
+        header.set_show_end_title_buttons(True)
+        toolbar_view.add_top_bar(header)
+
+        # Tabbed Stack
+        self.stack = Adw.ViewStack()
+        
+        # TAB 1: Vision & Objectives
+        vision_page = Adw.StatusPage()
+        vision_page.set_title("The Vision")
+        vision_page.set_description("Built by developers, for students. Scientia OS eliminates the setup barrier, delivering a robust, pre-configured environment so you can focus entirely on writing logic, building systems, and pushing boundaries.")
+        vision_page.set_icon_name("applications-science-symbolic")
+        self.stack.add_titled_with_icon(vision_page, "vision", "Vision", "dialog-information-symbolic")
+
+        # TAB 2: What to Expect
+        expect_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24)
+        expect_box.set_margin_top(48); expect_box.set_margin_bottom(48)
+        expect_box.set_margin_start(64); expect_box.set_margin_end(64)
+        
+        expect_title = Gtk.Label(label="What to Expect")
+        expect_title.add_css_class("title-1")
+        expect_box.append(expect_title)
+        
+        features = [
+            ("Dynamic Course Packs", "Select your major during installation to automatically inject full-stack tools (MongoDB, JDK, Docker) or security testing suites directly into the OS."),
+            ("Premium UI Architecture", "A meticulously designed, dark-themed interface built on Wayland and GNOME for peak responsiveness and screen optimization."),
+            ("Ready for Production", "No bloatware. Just clean, optimized performance built on a minimal Ubuntu foundation.")
+        ]
+        
+        for title, desc in features:
+            card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+            card.add_css_class("card")
+            card.set_margin_top(8); card.set_margin_bottom(8)
+            card.set_margin_start(8); card.set_margin_end(8)
+            
+            lbl_title = Gtk.Label(label=title)
+            lbl_title.add_css_class("title-3")
+            lbl_title.set_xalign(0)
+            
+            lbl_desc = Gtk.Label(label=desc)
+            lbl_desc.set_wrap(True)
+            lbl_desc.set_xalign(0)
+            lbl_desc.add_css_class("dim-label")
+            
+            card.append(lbl_title)
+            card.append(lbl_desc)
+            expect_box.append(card)
+            
+        self.stack.add_titled_with_icon(expect_box, "expect", "Features", "view-list-symbolic")
+
+        # TAB 3: Action Center
+        action_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=32)
+        action_box.set_halign(Gtk.Align.CENTER)
+        action_box.set_valign(Gtk.Align.CENTER)
+        
+        action_title = Gtk.Label(label="Ready to Begin?")
+        action_title.add_css_class("title-1")
+        action_box.append(action_title)
+        
+        button_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
+        
+        btn_install = Gtk.Button(label="Install Scientia OS")
+        btn_install.add_css_class("pill")
+        btn_install.add_css_class("suggested-action")
+        btn_install.set_size_request(200, 50)
+        btn_install.connect("clicked", self.launch_installer)
+        
+        btn_docs = Gtk.Button(label="System Documentation")
+        btn_docs.add_css_class("pill")
+        btn_docs.set_size_request(200, 50)
+        btn_docs.connect("clicked", self.launch_docs)
+        
+        button_box.append(btn_install)
+        button_box.append(btn_docs)
+        
+        action_box.append(button_box)
+        self.stack.add_titled_with_icon(action_box, "action", "Launch", "media-playback-start-symbolic")
+
+        # Top Switcher for Navigation
+        switcher = Adw.ViewSwitcher()
+        switcher.set_stack(self.stack)
+        switcher.set_policy(Adw.ViewSwitcherPolicy.WIDE)
+        header.set_title_widget(switcher)
+
+        toolbar_view.set_content(self.stack)
+        self.window.set_content(toolbar_view)
+        self.window.present()
+
+    def launch_installer(self, btn):
+        subprocess.Popen(['sudo', '-E', 'calamares'])
+        self.window.close()
+
+    def launch_docs(self, btn):
+        doc_win = DocsWindow(self.window)
+        doc_win.present()
+
+app = ScientiaHub()
+app.run(None)

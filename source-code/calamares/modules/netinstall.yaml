@@ -1,0 +1,31 @@
+groups:
+  - name: "Full-Stack Computer Science"
+    description: "Complete development environment: Python, Java (JDK), GCC, Git, Docker, and MongoDB."
+    hidden: false
+    selected: false
+    critical: false
+    packages:
+      - build-essential
+      - git
+      - python3
+      - docker.io
+      - default-jdk
+      - mongodb
+  - name: "Cybersecurity & System Testing"
+    description: "Security analysis tools: Wireshark, Nmap, and website vulnerability scanners."
+    hidden: false
+    selected: false
+    critical: false
+    packages:
+      - wireshark
+      - nmap
+      - sqlmap
+      - dirb
+  - name: "Engineering & Architecture"
+    description: "Drafting and calculation tools: FreeCAD and Octave."
+    hidden: false
+    selected: false
+    critical: false
+    packages:
+      - freecad
+      - octave

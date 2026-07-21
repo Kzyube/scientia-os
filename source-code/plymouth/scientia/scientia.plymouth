@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Scientia
+Description=A premium, dark boot splash for Scientia OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/scientia
+ScriptFile=/usr/share/plymouth/themes/scientia/scientia.script

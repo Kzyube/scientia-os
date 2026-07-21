@@ -1,0 +1,6 @@
+# Ignore massive build environments and binaries
+chroot/
+image/
+*.iso
+*.squashfs
+*.img

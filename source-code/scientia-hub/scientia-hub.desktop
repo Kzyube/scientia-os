@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Scientia Hub
+Comment=Welcome to your student environment
+Exec=/usr/local/bin/scientia-hub
+Icon=/usr/share/icons/scientia/logo.svg
+Terminal=false
+Categories=Utility;Education;
