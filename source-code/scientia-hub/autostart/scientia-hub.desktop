@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Scientia Hub
+Comment=First-boot welcome and documentation for Scientia OS
+Exec=/usr/local/bin/scientia-hub
+Icon=applications-science-symbolic
+Terminal=false
+Categories=Utility;System;
+StartupNotify=true
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Phase=Applications
+X-GNOME-Autostart-Delay=3

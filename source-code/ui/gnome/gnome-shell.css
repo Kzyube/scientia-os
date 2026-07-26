@@ -1,0 +1,39 @@
+/* Scientia OS GNOME Shell user stylesheet
+ * Deploy: /usr/share/scientia-ui/gnome-shell.css
+ * Symlink: /etc/gnome-shell/gnome-shell.css.d/01-scientia.css
+ */
+
+#panel {
+  background-color: rgba(17, 17, 27, 0.72);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(137, 180, 250, 0.12);
+}
+
+#panel .panel-button {
+  color: #cdd6f4;
+}
+
+#overview {
+  background-color: rgba(17, 17, 27, 0.55);
+  background-gradient-direction: vertical;
+  background-gradient-start: rgba(17, 17, 27, 0.35);
+  background-gradient-end: rgba(17, 17, 27, 0.85);
+}
+
+.overview-icon {
+  border-radius: 18px;
+  transition-duration: 280ms;
+}
+
+.popup-menu-boxpointer {
+  background-color: rgba(30, 30, 46, 0.88);
+  border: 1px solid rgba(137, 180, 250, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle paper-lift on app grid hover */
+.app-well-app:hover .overview-icon {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}

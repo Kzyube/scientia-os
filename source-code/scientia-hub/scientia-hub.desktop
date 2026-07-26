@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Scientia Hub
-Comment=Welcome to your student environment
+Comment=Welcome, documentation, and installer launcher for Scientia OS
 Exec=/usr/local/bin/scientia-hub
-Icon=/usr/share/icons/scientia/logo.svg
+Icon=applications-science-symbolic
 Terminal=false
-Categories=Utility;Education;
+Categories=Utility;System;

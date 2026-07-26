@@ -1,8 +1,109 @@
-Window.SetBackgroundTopColor (0.12, 0.12, 0.18);
-Window.SetBackgroundBottomColor (0.12, 0.12, 0.18);
+// Scientia OS Plymouth — mathematically centered "unfolding page" boot animation
+// Deploy: /usr/share/plymouth/themes/scientia/scientia.script
 
-logo_image = Image("logo.png");
-logo_sprite = Sprite(logo_image);
+Window.SetBackgroundTopColor(0.067, 0.067, 0.094);     // #11111b
+Window.SetBackgroundBottomColor(0.067, 0.067, 0.094);
 
-logo_sprite.SetX (Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
-logo_sprite.SetY (Window.GetHeight() / 2 - logo_image.GetHeight() / 2);
+fun clamp(v, lo, hi) {
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+
+screen.w = Window.GetWidth();
+screen.h = Window.GetHeight();
+screen.cx = screen.w / 2;
+screen.cy = screen.h / 2;
+
+logo.image = Image("logo.png");
+logo.base_w = logo.image.GetWidth();
+logo.base_h = logo.image.GetHeight();
+
+// Paper panel: logo sits on a dark card that unfolds from a center crease.
+paper.image = Image("paper.png");
+paper.use_fallback = 0;
+if (paper.image.GetWidth() == 0) {
+    paper.use_fallback = 1;
+}
+
+paper.target_w = logo.base_w * 1.55;
+paper.target_h = logo.base_h * 1.35;
+paper.progress = 0.0;
+paper.speed = 0.018;
+
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetOpacity(0.0);
+
+paper.sprite = Sprite();
+paper.sprite.SetOpacity(0.0);
+
+// Soft radial glow behind the unfolding page.
+glow.image = Image("glow.png");
+glow.sprite = Sprite(glow.image);
+glow.sprite.SetOpacity(0.0);
+if (glow.image.GetWidth() > 0) {
+    glow.sprite.SetX(screen.cx - glow.image.GetWidth() / 2);
+    glow.sprite.SetY(screen.cy - glow.image.GetHeight() / 2);
+}
+
+fun layout_unfold() {
+    t = paper.progress;
+    // Ease-out cubic for natural deceleration.
+    ease = 1 - Math.Pow(1 - t, 3);
+
+    scale_x = 0.08 + ease * 0.92;
+    scale_y = 0.35 + ease * 0.65;
+    current_w = paper.target_w * scale_x;
+    current_h = paper.target_h * scale_y;
+
+    paper.sprite.SetX(screen.cx - current_w / 2);
+    paper.sprite.SetY(screen.cy - current_h / 2);
+
+    if (!paper.use_fallback) {
+        paper.sprite.SetImage(paper.image);
+        paper.sprite.SetWidth(current_w);
+        paper.sprite.SetHeight(current_h);
+    }
+
+    logo.sprite.SetX(screen.cx - logo.base_w / 2);
+    logo.sprite.SetY(screen.cy - logo.base_h / 2);
+    logo.sprite.SetOpacity(clamp(ease * 1.05, 0.0, 1.0));
+    paper.sprite.SetOpacity(clamp(ease * 0.95, 0.0, 1.0));
+    glow.sprite.SetOpacity(clamp(ease * 0.35, 0.0, 0.35));
+}
+
+layout_unfold();
+
+fun refresh_callback() {
+    if (paper.progress < 1.0) {
+        paper.progress = clamp(paper.progress + paper.speed, 0.0, 1.0);
+        layout_unfold();
+    } else {
+        // Gentle breathing pulse after unfold completes.
+        pulse = 0.92 + 0.08 * Math.Sin(Plymouth.GetTime() * 2.2);
+        logo.sprite.SetOpacity(pulse);
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+message_sprite = Sprite();
+message_sprite.SetPosition(screen.cx, screen.h * 0.82, 10000);
+
+fun message_callback(text) {
+    message_image = Image.Text(text, 0.87, 0.88, 0.94);
+    message_sprite.SetImage(message_image);
+    message_sprite.SetX(screen.cx - message_image.GetWidth() / 2);
+}
+
+Plymouth.SetMessageFunction(message_callback);
+
+fun progress_callback(duration, progress) {
+    // Optional thin progress bar rendered as centered text dots.
+    if (progress > 0.0 && progress < 1.0) {
+        pct = Math.Int(progress * 100);
+        message_callback("Loading Scientia OS · " + pct + "%");
+    }
+}
+
+Plymouth.SetBootProgressFunction(progress_callback);

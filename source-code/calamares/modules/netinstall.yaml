@@ -1,31 +1,47 @@
+# Identical to netinstall.yaml — canonical Calamares module path.
+# Deploy: cp netinstall.yaml /path/to/chroot/etc/calamares/modules/netinstall.conf
+---
+groupsUrl: local
+
 groups:
-  - name: "Full-Stack Computer Science"
-    description: "Complete development environment: Python, Java (JDK), GCC, Git, Docker, and MongoDB."
+  - name: "Scientia Course Packs"
+    description: "Select your academic focus. You may choose more than one pack."
     hidden: false
-    selected: false
+    selected: true
     critical: false
-    packages:
-      - build-essential
-      - git
-      - python3
-      - docker.io
-      - default-jdk
-      - mongodb
-  - name: "Cybersecurity & System Testing"
-    description: "Security analysis tools: Wireshark, Nmap, and website vulnerability scanners."
-    hidden: false
-    selected: false
-    critical: false
-    packages:
-      - wireshark
-      - nmap
-      - sqlmap
-      - dirb
-  - name: "Engineering & Architecture"
-    description: "Drafting and calculation tools: FreeCAD and Octave."
-    hidden: false
-    selected: false
-    critical: false
-    packages:
-      - freecad
-      - octave
+    subgroups:
+      - name: "Full-Stack Architecture"
+        description: "MongoDB, Node.js, Python 3, OpenJDK, Docker, Git, and build-essential."
+        selected: false
+        critical: false
+        packages:
+          - build-essential
+          - git
+          - python3
+          - python3-pip
+          - python3-venv
+          - default-jdk
+          - nodejs
+          - npm
+          - mongodb
+          - docker.io
+          - docker-compose-v2
+      - name: "Cybersecurity & Testing"
+        description: "Kali-standard assessment tools: Wireshark, Nmap, SQLmap, Dirb."
+        selected: false
+        critical: false
+        packages:
+          - wireshark
+          - nmap
+          - sqlmap
+          - dirb
+          - net-tools
+          - tcpdump
+      - name: "Engineering & Architecture"
+        description: "FreeCAD for CAD and Octave for numerical computation."
+        selected: false
+        critical: false
+        packages:
+          - freecad
+          - octave
+          - octave-doc

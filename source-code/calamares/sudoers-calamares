@@ -1,0 +1,4 @@
+# Deploy to chroot: /etc/sudoers.d/calamares  (mode 0440)
+# Allow the live session user to launch Calamares without a password prompt.
+ubuntu ALL=(ALL) NOPASSWD: /usr/bin/calamares
+liveuser ALL=(ALL) NOPASSWD: /usr/bin/calamares

@@ -1,0 +1,48 @@
+# Scientia OS — Calamares netinstall module (Course Pack selection)
+# Install path: /etc/calamares/modules/netinstall.conf
+# (Calamares reads YAML from modules/netinstall.conf — symlink or copy this file.)
+---
+groupsUrl: local
+
+groups:
+  - name: "Scientia Course Packs"
+    description: "Select your academic focus. You may choose more than one pack."
+    hidden: false
+    selected: true
+    critical: false
+    subgroups:
+      - name: "Full-Stack Architecture"
+        description: "MongoDB, Node.js, Python 3, OpenJDK, Docker, Git, and build-essential."
+        selected: false
+        critical: false
+        packages:
+          - build-essential
+          - git
+          - python3
+          - python3-pip
+          - python3-venv
+          - default-jdk
+          - nodejs
+          - npm
+          - mongodb
+          - docker.io
+          - docker-compose-v2
+      - name: "Cybersecurity & Testing"
+        description: "Kali-standard assessment tools: Wireshark, Nmap, SQLmap, Dirb."
+        selected: false
+        critical: false
+        packages:
+          - wireshark
+          - nmap
+          - sqlmap
+          - dirb
+          - net-tools
+          - tcpdump
+      - name: "Engineering & Architecture"
+        description: "FreeCAD for CAD and Octave for numerical computation."
+        selected: false
+        critical: false
+        packages:
+          - freecad
+          - octave
+          - octave-doc
